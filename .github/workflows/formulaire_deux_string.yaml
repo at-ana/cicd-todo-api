@@ -1,0 +1,23 @@
+name: Concatenate two strings
+
+on:
+  workflow_dispatch:
+    inputs:
+      string1:
+        description: First string
+        type: string
+        required: true
+      string2:
+        description: Second string
+        type: string
+        required: true
+
+jobs:
+  concatenate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Concatenate strings
+        env:
+          STRING1: ${{ inputs.string1 }}
+          STRING2: ${{ inputs.string2 }}
+        run: echo "${STRING1}${STRING2}"
