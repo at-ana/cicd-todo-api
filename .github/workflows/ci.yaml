@@ -21,7 +21,6 @@ jobs:
           --health-retries 5
         ports:
           - 5432:5432
-          - 5433:5432
     env:
       DATABASE_URL: postgres://app:app@localhost:5432/todos_test
 
@@ -41,9 +40,6 @@ jobs:
       - name: Create local environment file
         run: cp .env.example .env
 
-      - name: Start PostgreSQL
-        run: docker compose up -d --wait --wait-timeout 60
-
       - name: Apply database migrations
         run: npm run db:migrate
 
@@ -55,7 +51,3 @@ jobs:
 
       - name: Build application
         run: npm run build
-
-      - name: Stop PostgreSQL
-        if: always()
-        run: docker compose down --volumes
