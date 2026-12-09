@@ -9,7 +9,7 @@ jobs:
       - name: envoyer le nom du repo
         uses: Ilshidur/action-discord@master
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         with:
           args: "cc {{ EVENT_PAYLOAD.repository.name }}"
         
