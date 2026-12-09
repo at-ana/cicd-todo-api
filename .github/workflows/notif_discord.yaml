@@ -7,9 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: envoyer le nom du repo
-        uses: action-discord@Master
+        uses: Ilshidur/action-discord@master
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         with:
-          args: "cc {{ EVENT_PAYLOAD.repository.full_name }}"
+          args: 'cc {{ EVENT_PAYLOAD.repository.full_name }}'
         
