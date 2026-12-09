@@ -96,3 +96,29 @@ jobs:
         with:
           name: dist
           path: dist/
+
+  notify_success:
+    runs-on: ubuntu-latest
+    needs: build
+    if: ${{ needs.build.result == 'success' }}
+
+    steps:
+      - name: Notify Discord about successful build
+        uses: Ilshidur/action-discord@master
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        with:
+          args: "Build réussi pour {{ EVENT_PAYLOAD.repository.name }}"
+
+  notify_failure:
+    runs-on: ubuntu-latest
+    needs: build
+    if: ${{ always() && needs.build.result == 'failure' }}
+
+    steps:
+      - name: Notify Discord about failed build
+        uses: Ilshidur/action-discord@master
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        with:
+          args: "Build échoué pour {{ EVENT_PAYLOAD.repository.name }}"
