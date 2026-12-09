@@ -11,6 +11,5 @@ jobs:
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
         with:
-        
           args: "cc {{ EVENT_PAYLOAD.repository.name }}"
         
